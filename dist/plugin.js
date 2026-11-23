@@ -2,7 +2,7 @@ exports.version = 2.0
 exports.description = "Accessibility helper that lets users customize max-width, zoom scale, and fonts for better readability."
 exports.apiRequired = 10.0
 exports.frontend_js = 'main.js'
-exports.repo = "Hug3O/Page-scale-custom"
+exports.repo = "hugo529100/hfs-Page-scale-custom"
 
 exports.config = {
   maxWidth: {
