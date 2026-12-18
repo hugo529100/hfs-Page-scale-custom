@@ -1,0 +1,64 @@
+/* Compact scale buttons in the Options dialog. */
+#zoom-control button {
+    height: 22px !important;
+    min-height: 22px !important;
+    padding: 0 0.5em !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+/* Max width comes from the plugin configuration (set by main.js). */
+.list-wrapper {
+    box-sizing: border-box !important;
+    max-width: var(--page-scale-max-width, 220em) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Keep the top banner and the bottom paging bar on the same width as the list. */
+#banner {
+    max-width: var(--page-scale-max-width, 220em) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.bottom-bar-stack-positioner {
+    width: 100% !important;
+    max-width: var(--page-scale-max-width, 220em) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Page-scale zooms the whole document, so the player height measured by
+   Musicplayer is already zoomed. Its fixed offset is zoomed once more by the
+   browser, which opens a gap between #paging and #mmp-audio. Divide it back by
+   the page zoom so both edges stay aligned. */
+html body.mmp-open.mmp-position-bottom:not(.mmp-bottom-stack) .bottom-bar-stack-positioner {
+    bottom: calc(var(--mmp-player-height, 0px) / var(--page-scale-zoom, 1)) !important;
+}
+html body.mmp-open.mmp-position-bottom:not(.mmp-bottom-stack) .bottom-bar-stack {
+    padding-bottom: calc(var(--mmp-player-height, 0px) / var(--page-scale-zoom, 1)) !important;
+}
+
+/* When the page is scaled, viewport units still describe the unscaled
+   viewport, but the dialog is scaled again by CSS zoom. Divide the limits so
+   dialogs (Options, alerts, file/folder menus, ...) stay inside the screen. */
+html.page-scale-zoomed .dialog-backdrop .dialog {
+    box-sizing: border-box !important;
+    max-height: calc((100vh - 6em) / var(--page-scale-zoom, 1)) !important;
+    max-width: calc((100vw - 2em) / var(--page-scale-zoom, 1)) !important;
+}
+
+html.page-scale-zoomed .dialog-backdrop .dialog > .dialog-content {
+    min-height: 0 !important;
+    max-height: calc((100vh - 4.5em) / var(--page-scale-zoom, 1)) !important;
+    overflow: auto !important;
+}
+
+/* HFS nudges context menus using their zoomed rectangle, so the correction
+   runs away under CSS zoom. Let the fixed backdrop center file/folder menus
+   instead of applying those offsets. */
+html.page-scale-zoomed .dialog-backdrop.file-dialog .dialog {
+    inset: auto !important;
+    margin: auto !important;
+}
